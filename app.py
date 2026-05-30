@@ -25,6 +25,9 @@ class ThreadedCamera:
         self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
         self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
 
+        if not self.cap.isOpened():
+            raise RuntimeError(f"Unable to open camera source {src}")
+
         self.frame = None
         self.lock = threading.Lock()
         self.stopped = False
@@ -68,17 +71,45 @@ except Exception as e:
     model = None
 
 # -------- Load Word List for Suggestions --------
+VOCAB_FILE = os.path.join(DATA_DIR, "vocab.txt")
 WORD_FILE = os.path.join(DATA_DIR, "words.txt")
-if os.path.exists(WORD_FILE):
-    with open(WORD_FILE) as f:
+
+WORDS = []
+if os.path.exists(VOCAB_FILE):
+    with open(VOCAB_FILE, encoding="utf-8") as f:
+        WORDS = [w.strip().lower() for w in f if w.strip()]
+elif os.path.exists(WORD_FILE):
+    with open(WORD_FILE, encoding="utf-8") as f:
         WORDS = [w.strip().lower() for w in f if w.strip()]
 else:
-    # -------fallback to system words file ------
-    try:
-        with open("/usr/share/dict/words") as f:
-            WORDS = [w.strip().lower() for w in f if w.strip()]
-    except:
-        WORDS = []  # no suggestions available
+    WORDS = [
+        "apple","all","and","any","ask","about","after","again","always","away","alone","answer","attention","act","animal","area","add","agree","angry","alive",
+        "boy","big","book","bag","back","buy","bring","because","before","best","baby","break","black","blue","ball","busy","box","brother","believe","beautiful",
+        "cat","come","can","car","call","cold","close","child","carry","clean","cake","circle","chair","city","computer","cup","color","change","cook","class",
+        "dog","day","do","down","door","drink","drive","dress","done","dad","draw","dance","different","dark","decide","delicious","daughter","dust","doctor",
+        "eat","egg","eye","end","ear","easy","every","early","else","enough","each","earth","enjoy","energy","enter","empty","event","example","east","effort",
+        "fun","food","find","first","fall","fast","family","face","friend","flower","four","far","fire","feel","follow","forget","floor","free","father","finish",
+        "go","good","girl","get","give","great","game","garden","green","grand","grow","group","glad","gold","guess","gas","ground","guide","guest","gain",
+        "he","her","him","house","hand","help","here","hot","happy","home","hair","have","hold","human","hard","hope","hour","hurt","health","hug",
+        "i","in","it","is","if","into","idea","important","inside","ill","ice","interest","information","include","item","imagine","invite","ignore","identity","itself",
+        "job","just","jump","joy","juice","join","jacket","june","july","joke","journey","jam","jungle","jar","judge","jolly","junior","jeans","journal","jewel",
+        "key","keep","know","kid","kind","kitchen","kick","kiss","kill","king","knife","knot","knock","keen","knowledge","kite","keyboard","kangaroo","kingly","karma",
+        "look","like","let","long","leave","live","little","love","last","learn","light","large","late","laugh","life","listen","low","list","luck","line",
+        "morning","me","my","mom","make","many","much","money","move","more","mind","meet","music","man","month","moment","main","machine","mix","meet",
+        "no","not","new","name","now","nice","need","next","near","never","note","night","nothing","number","natural","noise","narrow","nation","novel","none",
+        "on","of","or","one","open","out","old","only","other","our","over","often","order","office","outside","okay","offer","orange","object","own",
+        "pen","put","play","please","phone","part","people","place","push","pick","point","paper","party","present","park","past","position","piece","price","plan",
+        "quick","question","quiet","quite","queen","queue","quarter","quit","quality","quiz","quantity","quote","quest","quilt","quack","quench","quaint","query","quorum","quest",
+        "run","read","red","right","room","rest","ready","ride","remember","really","rain","rock","river","raise","reach","reply","round","reason","rough","relax",
+        "sit","see","say","school","stop","small","start","short","sleep","so","sun","show","some","same","soon","stay","speak","story","side","smile",
+        "time","take","two","to","try","tell","thank","today","talk","thing","think","tall","test","travel","taste","top","teach","turn","true","team",
+        "up","us","use","under","until","uncle","usually","understand","unit","university","urgent","umbrella","unique","urban","usual","union","useful","urge","utter","ultimate",
+        "very","visit","voice","video","view","village","value","vehicle","vote","vacation","vary","vast","victory","vital","volunteer","violet","vanish","vertical","vegetable","version",
+        "we","what","when","where","who","why","work","want","walk","water","wait","win","wish","world","wear","wake","warm","watch","write","wave",
+        "x-ray","xmas","xylophone","xenon","xerox","extra","exit","explain","example","exercise","exact","excellent","extend","explore","export","expect","examine","express","extreme",
+        "yes","you","your","young","year","yesterday","yellow","yet","yourself","yogurt","yield","yard","yawn","yearn","yacht","youth","yoga","yummy","yield","yoke",
+        "zoo","zero","zip","zebra","zone","zoom","zigzag","zinc","zucchini","zeal","zest","zombie","zig","zap","zen","zone","zigzag","zinc","zipline","zigzag"
+    ]
 
 # -------- MediaPipe Setup --------
 mp_hands = mp.solutions.hands
@@ -196,62 +227,6 @@ def set_sensitivity():
     return ('', 204)
 
 # -------- Suggestions Endpoint --------
-WORDS = [
-    # A
-    "apple","all","and","any","ask","about","after","again","always","away","alone","answer","attention","act","animal","area","add","agree","angry","alive",
-    # B
-    "boy","big","book","bag","back","buy","bring","because","before","best","baby","break","black","blue","ball","busy","box","brother","believe","beautiful",
-    # C
-    "cat","come","can","car","call","cold","close","child","carry","clean","cake","circle","chair","city","computer","cup","color","change","cook","class",
-    # D
-    "dog","day","do","down","door","drink","drive","dress","done","dad","draw","dance","different","dark","decide","delicious","daughter","dust","doctor",
-    # E
-    "eat","egg","eye","end","ear","easy","every","early","else","enough","each","earth","enjoy","energy","enter","empty","event","example","east","effort",
-    # F
-    "fun","food","find","first","fall","fast","family","face","friend","flower","four","far","fire","feel","follow","forget","floor","free","father","finish",
-    # G
-    "go","good","girl","get","give","great","game","garden","green","grand","grow","group","glad","gold","guess","gas","ground","guide","guest","gain",
-    # H
-    "he","her","him","house","hand","help","here","hot","happy","home","hair","have","hold","human","hard","hope","hour","hurt","health","hug",
-    # I
-    "I","in","it","is","if","into","idea","important","inside","ill","ice","interest","information","include","item","imagine","invite","ignore","identity","itself",
-    # J
-    "job","just","jump","joy","juice","join","jacket","June","July","joke","journey","jam","jungle","jar","judge","jolly","junior","jeans","journal","jewel",
-    # K
-    "key","keep","know","kid","kind","kitchen","kick","kiss","kill","king","knife","knot","knock","keen","knowledge","kite","keyboard","kangaroo","kingly","karma",
-    # L
-    "look","like","let","long","leave","live","little","love","last","learn","light","large","late","laugh","life","listen","low","list","luck","line",
-    # M
-    "morning","me","my","mom","make","many","much","money","move","more","mind","meet","music","man","month","moment","main","machine","mix","meet",
-    # N
-    "no","not","new","name","now","nice","need","next","near","never","note","night","nothing","number","natural","noise","narrow","nation","novel","none",
-    # O
-    "on","of","or","one","open","out","old","only","other","our","over","often","order","office","outside","okay","offer","orange","object","own",
-    # P
-    "pen","put","play","please","phone","part","people","place","push","pick","point","paper","party","present","park","past","position","piece","price","plan",
-    # Q
-    "quick","question","quiet","quite","queen","queue","quarter","quit","quality","quiz","quantity","quote","quest","quilt","quack","quench","quaint","query","quorum","quest",
-    # R
-    "run","read","red","right","room","rest","ready","ride","remember","really","rain","rock","river","raise","reach","reply","round","reason","rough","relax",
-    # S
-    "sit","see","say","school","stop","small","start","short","sleep","so","sun","show","some","same","soon","stay","speak","story","side","smile",
-    # T
-    "time","take","two","to","try","tell","thank","today","talk","thing","think","tall","test","travel","taste","top","teach","turn","true","team",
-    # U
-    "up","us","use","under","until","uncle","usually","understand","unit","university","urgent","umbrella","unique","urban","usual","union","useful","urge","utter","ultimate",
-    # V
-    "very","visit","voice","video","view","village","value","vehicle","vote","vacation","vary","vast","victory","vital","volunteer","violet","vanish","vertical","vegetable","version",
-    # W
-    "we","what","when","where","who","why","work","want","walk","water","wait","win","wish","world","wear","wake","warm","watch","write","wave",
-    # X
-    "x-ray","xmas","xylophone","xenon","xerox","extra","exit","explain","example","exercise","exact","excellent","extend","explore","export","expect","examine","express","extreme",
-    # Y
-    "yes","you","your","young","year","yesterday","yellow","yet","yourself","yogurt","yield","yard","yawn","yearn","yacht","youth","yoga","yummy","yield","yoke",
-    # Z
-    "zoo","zero","zip","zebra","zone","zoom","zigzag","zinc","zucchini","zeal","zest","zombie","zig","zap","zen","zone","zigzag","zinc","zipline","zigzag"
-]
-
-
 
 @app.route('/suggestions')
 def suggestions():
