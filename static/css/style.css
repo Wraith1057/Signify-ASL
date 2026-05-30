@@ -1,0 +1,149 @@
+:root {
+  --bg-light: #d8d8d8;
+  --fg-light: #212529;
+  --card-light: #ffffff;
+  --nav-light: linear-gradient(90deg, #00a3e4, #8848ff);
+
+  --bg-dark: #000000;
+  --fg-dark: #ffffff;
+  --card-dark: #20202d;
+  --nav-dark: linear-gradient(90deg, #005180, #48007c);
+
+  --accent: #6f42c1;
+  --accent-hover: #ab7bfd;
+  --transition: 0.3s ease-in-out;
+}
+
+/* ================== Default (Light Theme) ================== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-light);
+  color: var(--fg-light);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.theme-nav {
+  background: var(--nav-light);
+  color: rgb(255, 255, 255) !important;
+  transition: background var(--transition);
+}
+
+.navbar-brand, .theme-nav h1 {
+  color: rgb(255, 255, 255) !important;
+}
+
+.card {
+  background-color: var(--card-light);
+  border-radius: 1rem;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.spinner-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(17, 17, 17, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+}
+
+button {
+  transition: all 0.2s ease-in-out;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  background-color: #ffffff43;
+}
+
+#sentenceBuilder {
+  background-color: #a5b5ec;
+  color: #000;
+  border: 2px dashed var(--accent);
+  border-radius: 0.5rem;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+#suggestionBox button {
+  border-radius: 20px;
+}
+
+/* ================== DARK THEME ================== */
+.dark-theme {
+  background-color: var(--bg-dark);
+  color: var(--fg-dark);
+}
+
+.dark-theme .theme-nav {
+  background: var(--nav-dark);
+  color: var(--fg-dark) !important;
+}
+.dark-theme .navbar-brand,
+.dark-theme .theme-nav h1 {
+  color: #ffffff !important;
+}
+
+.dark-theme .card {
+  background-color: var(--card-dark);
+  color: var(--fg-dark);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.dark-theme #sentenceBuilder {
+  background-color: #292949;
+  border-color: #8a6df1;
+  border-radius: 15px;
+  color: #ffffff;
+}
+
+.dark-theme .navbar,
+.dark-theme .accordion-button {
+  color: var(--fg-dark);
+}
+
+.dark-theme .accordion-item,
+.dark-theme .accordion-header,
+.dark-theme .accordion-body {
+  background-color: #1b1b1b !important;
+  color: #ffffff !important;
+  border-color: #333 !important;
+}
+
+.dark-theme input,
+.dark-theme textarea {
+  background-color: #111 !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+
+.dark-theme .btn,
+.dark-theme button {
+  color: #fff !important;
+}
+
+/* ================== CONFIDENCE GRAPH ================== */
+#probChart {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 280px; /* Proper visible height without zoom */
+  display: block;
+  margin: 0 auto;
+}
+
+/* Match Recognition History + Sentence Builder widths */
+#rightAccordion,
+#rightAccordion .accordion-item,
+#rightAccordion .accordion-body {
+  width: 100%;
+}
+
+/* Keep right panel nicely aligned */
+.col-lg-5 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
