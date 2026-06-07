@@ -1,4 +1,4 @@
-# 🤟 Signify - Real-Time ASL Recognition System
+# Signify - Real-Time ASL Recognition System
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Flask](https://img.shields.io/badge/Flask-Web_App-green)
@@ -14,45 +14,45 @@ Unlike hardware-based solutions that require special gloves or sensors, Signify 
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 🤟 Real-Time ASL Recognition
+### Real-Time ASL Recognition
 
 * Detects hand gestures using MediaPipe Hand Tracking.
 * Extracts 21 hand landmarks.
 * Recognizes ASL alphabets in real time.
 
-### 🔊 Text-to-Speech Conversion
+### Text-to-Speech Conversion
 
 * Converts recognized signs into speech.
 * Helps blind users understand signed communication.
 
-### 🎤 Voice-to-Text Support
+### Voice-to-Text Support
 
 * Accepts voice input.
 * Converts speech into text for deaf users.
 
-### 🧠 Intelligent Word Prediction
+### Intelligent Word Prediction
 
 * Suggests words based on recognized letters.
 * Improves communication speed and accuracy.
 
-### 📊 Confidence Visualization
+### Confidence Visualization
 
 * Displays prediction confidence graphs.
 * Provides transparency and trust in recognition results.
 
-### 🌙 Light & Dark Theme
+### Light & Dark Theme
 
 * User-friendly interface with theme switching.
 
-### 📜 Recognition History
+### Recognition History
 
 * Maintains a history of recognized gestures.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 Input Webcam
 ↓
@@ -74,7 +74,7 @@ User Interface
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 
@@ -103,7 +103,7 @@ User Interface
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 SIGNIFY_ASL-MAIN/
@@ -130,7 +130,7 @@ SIGNIFY_ASL-MAIN/
 
 ---
 
-## ⚙️ Installation
+## Installation
 
 ### Clone Repository
 
@@ -167,7 +167,7 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ Running the Application
+## Running the Application
 
 ```bash
 python app.py
@@ -181,7 +181,7 @@ http://127.0.0.1:5000
 
 ---
 
-## 🧠 How It Works
+## How It Works
 
 1. Webcam captures hand gestures.
 2. MediaPipe extracts 21 hand landmarks.
@@ -193,7 +193,7 @@ http://127.0.0.1:5000
 
 ---
 
-## 📊 Core Technologies
+## Core Technologies
 
 | Technology       | Purpose                      |
 | ---------------- | ---------------------------- |
@@ -206,7 +206,7 @@ http://127.0.0.1:5000
 
 ---
 
-## 🎯 Applications
+## Applications
 
 * Assistive communication tools
 * Accessibility solutions
@@ -216,7 +216,7 @@ http://127.0.0.1:5000
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 * Sentence-level recognition
 * Real-time word formation
@@ -227,7 +227,7 @@ http://127.0.0.1:5000
 
 ---
 
-## ⭐ Contributing
+## Contributing
 
 Contributions, feature requests, and suggestions are welcome.
 
@@ -235,6 +235,6 @@ Feel free to fork the repository and submit a pull request.
 
 ---
 
-## 📄 License
+## Author
 
-This project is available for educational and research purposes.
+Abheesh S Mogaveera
